@@ -1,0 +1,1132 @@
+/* ============================================================
+   MBTI Assistant — Typographic Identity System
+   Rule: letters are independent glyphs, no containers.
+   Variables: size · weight · opacity · motion.
+   ============================================================ */
+
+:root {
+  --ink: #14140f;
+  --ink-2: #3a352a;
+  --paper: #f1ecde;
+  --paper-2: #e8e2d0;
+  --ghost: rgba(20, 20, 15, 0.18);
+  --ghost-strong: rgba(20, 20, 15, 0.42);
+  --accent: #c8341c;
+
+  --display: "Fraunces", "Playfair Display", "Songti SC", "Noto Serif SC", Georgia, serif;
+  --body: "Inter", "Microsoft YaHei UI", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --utility: "JetBrains Mono", "SF Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  color-scheme: light;
+  color: var(--ink);
+  background: transparent;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Reset any residual native controls */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  outline: none;
+}
+
+/* ============================================================
+   Typographic primitives
+   ============================================================ */
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-family: var(--utility);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ghost-strong);
+}
+
+.display-heading {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.body-lede {
+  max-width: 52ch;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+.caveat,
+.meta,
+.note {
+  color: var(--ghost-strong);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.hairline {
+  border: 0;
+  border-top: 1px solid var(--ghost);
+  height: 0;
+  margin: 0;
+}
+
+/* ============================================================
+   Page shell — no container, just breathing room
+   ============================================================ */
+
+.app-shell,
+.compact-shell {
+  display: block;
+  width: min(100%, 880px);
+  margin: 0 auto;
+  padding: 56px 40px 96px;
+}
+
+.panel,
+.analysis-panel {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.section-heading {
+  display: block;
+  margin-top: 72px;
+  margin-bottom: 28px;
+}
+
+.section-heading.compact {
+  margin-top: 56px;
+}
+
+.section-heading.subsection {
+  margin-top: 96px;
+  margin-bottom: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ink);
+}
+
+.section-heading.subsection h2 {
+  font-size: clamp(30px, 3.6vw, 42px);
+  margin-top: 8px;
+}
+
+.section-heading.subsection .eyebrow.act {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.34em;
+}
+
+.section-heading.subsection.accent {
+  border-top-color: var(--accent);
+}
+
+.section-heading.subsection.accent .eyebrow.act {
+  color: var(--accent);
+}
+
+.section-heading.subsection.accent h2 {
+  color: var(--ink);
+}
+
+.section-heading.subsection p em {
+  color: var(--accent);
+  font-style: normal;
+  font-family: var(--utility);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  padding: 0 4px;
+}
+
+.section-heading > div:first-child {
+  display: block;
+}
+
+.section-heading .status {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--utility);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  min-width: 0;
+}
+
+.section-heading h1,
+.section-heading h2 {
+  font-family: var(--display);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.section-heading h1 {
+  font-size: clamp(52px, 7vw, 84px);
+}
+
+.section-heading h2 {
+  font-size: clamp(36px, 4.4vw, 52px);
+}
+
+.section-heading p {
+  margin-top: 12px;
+  max-width: 52ch;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   MBTI avatar — floating glyphs (no tiles, no boxes)
+   ============================================================ */
+
+.mbti-avatar {
+  position: relative;
+  display: block;
+  width: auto;
+  min-height: 240px;
+  margin: 40px 0 32px;
+  filter: none;
+}
+
+.mbti-avatar.is-compact {
+  min-height: 120px;
+  margin: 0;
+}
+
+.mbti-letter-tile {
+  position: absolute;
+  display: inline-block;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0;
+  aspect-ratio: auto;
+  overflow: visible;
+  --tile-color: currentColor;
+}
+
+.mbti-letter-tile::before {
+  display: none;
+}
+
+.mbti-letter-tile strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(120px, 22vw, 220px);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 700ms ease,
+    font-weight 700ms ease;
+}
+
+.mbti-letter-tile small {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--utility);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ghost-strong);
+}
+
+/* Positioning: each letter drifts in its own quadrant */
+.mbti-avatar .mbti-letter-tile:nth-child(1) {
+  top: 0;
+  left: 4%;
+  transform: rotate(-1.5deg);
+  animation: drift-a 9s ease-in-out infinite alternate;
+}
+
+.mbti-avatar .mbti-letter-tile:nth-child(2) {
+  top: 18%;
+  left: 32%;
+  transform: rotate(0.8deg);
+  animation: drift-b 11s ease-in-out infinite alternate;
+}
+
+.mbti-avatar .mbti-letter-tile:nth-child(3) {
+  top: 8%;
+  left: 56%;
+  transform: rotate(-0.4deg);
+  animation: drift-c 13s ease-in-out infinite alternate;
+}
+
+.mbti-avatar .mbti-letter-tile:nth-child(4) {
+  top: 22%;
+  left: 78%;
+  transform: rotate(1.2deg);
+  animation: drift-d 10s ease-in-out infinite alternate;
+}
+
+.mbti-avatar.is-compact .mbti-letter-tile strong {
+  font-size: clamp(64px, 12vw, 92px);
+}
+
+.mbti-avatar.is-compact .mbti-letter-tile small {
+  display: none;
+}
+
+.mbti-letter-tile:hover strong {
+  color: var(--accent);
+  transform: scale(1.06);
+}
+
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+  to   { transform: translate3d(-6px, -4px, 0) rotate(-2.4deg); }
+}
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0) rotate(0.8deg); }
+  to   { transform: translate3d(4px, 6px, 0) rotate(1.6deg); }
+}
+@keyframes drift-c {
+  from { transform: translate3d(0, 0, 0) rotate(-0.4deg); }
+  to   { transform: translate3d(-3px, 5px, 0) rotate(-1.2deg); }
+}
+@keyframes drift-d {
+  from { transform: translate3d(0, 0, 0) rotate(1.2deg); }
+  to   { transform: translate3d(5px, -5px, 0) rotate(2.0deg); }
+}
+
+/* Placeholder (MBTI not set) letters are lighter */
+.mbti-letter-tile[data-letter="M"] strong,
+.mbti-letter-tile[data-letter="B"] strong {
+  font-weight: 200;
+  opacity: 0.55;
+}
+
+/* ============================================================
+   MBTI switch — baseline glyph selector
+   The two letters flank a hairline; click to pick a side.
+   ============================================================ */
+
+.mbti-switch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin: 12px 0 8px;
+}
+
+.mbti-switch {
+  display: grid;
+  grid-template-columns: 1fr 120px 1fr;
+  align-items: baseline;
+  gap: 20px;
+  padding: 22px 0;
+  border: 0 !important;
+  background: none !important;
+  color: var(--ink);
+  cursor: pointer;
+  border-bottom: 1px solid var(--ghost) !important;
+  min-height: 0;
+  border-radius: 0 !important;
+  text-align: center;
+  transition: border-color 300ms ease;
+}
+
+.mbti-switch:last-of-type {
+  border-bottom: 1px solid var(--ghost) !important;
+}
+
+.mbti-switch:hover {
+  background: none !important;
+  border-color: var(--ink) !important;
+}
+
+.mbti-switch:focus-visible {
+  outline: 0;
+  box-shadow: none;
+  border-color: var(--accent) !important;
+}
+
+.switch-label {
+  display: block;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ghost-strong);
+  transition: color 300ms ease, font-weight 300ms ease, opacity 300ms ease;
+  white-space: nowrap;
+}
+
+.switch-label:first-child {
+  text-align: right;
+}
+
+.switch-label:last-child {
+  text-align: left;
+}
+
+/* Split the "E 外向" into first-letter emphasis via unicode-range trick isn't reliable;
+   we handle emphasis with color / opacity only. */
+.mbti-switch.is-unset .switch-label {
+  color: var(--ghost);
+  font-weight: 200;
+}
+
+.mbti-switch:not(.is-right):not(.is-unset) .switch-label:first-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.mbti-switch.is-right .switch-label:last-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.switch-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--ghost);
+  border: 0;
+  border-radius: 0;
+  align-self: center;
+  transition: background 260ms ease;
+}
+
+.switch-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ghost-strong);
+  transform: translate(-50%, -50%);
+  transition: transform 320ms cubic-bezier(0.5, 0, 0.2, 1), background 260ms ease;
+}
+
+.mbti-switch:not(.is-right):not(.is-unset) .switch-dot {
+  transform: translate(calc(-50% - 44px), -50%);
+  background: var(--accent);
+}
+
+.mbti-switch.is-right .switch-dot {
+  transform: translate(calc(-50% + 44px), -50%);
+  background: var(--accent);
+}
+
+.mbti-switch.is-unset .switch-track {
+  background: var(--ghost);
+}
+
+.mbti-clear {
+  justify-self: start;
+  align-self: start;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   Forms — labels as eyebrows, inputs as baselines only
+   ============================================================ */
+
+.form-grid,
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 40px;
+  margin-top: 28px;
+}
+
+.contact-form {
+  grid-template-columns: 1fr 1fr;
+}
+
+label,
+legend {
+  display: block;
+  font-family: var(--utility);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--ghost-strong);
+  padding: 0;
+}
+
+fieldset {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 8px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 0 8px;
+  margin-top: 8px;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ghost) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.4;
+  transition: border-color 240ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ghost);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.7;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-bottom-color: var(--ink-2) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-bottom-color: var(--accent) !important;
+  box-shadow: none;
+}
+
+select {
+  appearance: none;
+  padding-right: 16px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ghost-strong) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--ghost-strong) 50%) !important;
+  background-position:
+    calc(100% - 8px) 22px,
+    calc(100% - 4px) 22px !important;
+  background-size: 4px 4px, 4px 4px !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Profile summary → typography row */
+.profile-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  margin: 8px 0 40px;
+}
+
+.summary-avatar {
+  width: auto;
+  min-width: 260px;
+  min-height: 130px;
+  position: relative;
+}
+
+.summary-avatar .mbti-avatar {
+  min-height: 130px;
+  margin: 0;
+}
+
+.profile-summary strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.profile-summary p {
+  margin-top: 6px;
+  max-width: 40ch;
+  color: var(--ghost-strong);
+  font-size: 13px;
+}
+
+/* ============================================================
+   Buttons → underline word / accent word
+   ============================================================ */
+
+button {
+  display: inline-block;
+  min-height: 0;
+  padding: 4px 0;
+  color: var(--ink);
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  font-family: var(--utility);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-bottom: 1px solid var(--ink) !important;
+  transition: color 200ms ease, border-color 200ms ease, letter-spacing 240ms ease;
+}
+
+button:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent) !important;
+  background: none !important;
+  letter-spacing: 0.32em;
+}
+
+button:focus-visible {
+  outline: 0;
+  color: var(--accent);
+  border-bottom-color: var(--accent) !important;
+  box-shadow: none;
+}
+
+button:disabled {
+  color: var(--ghost);
+  border-bottom-color: var(--ghost) !important;
+  cursor: not-allowed;
+  letter-spacing: 0.28em;
+}
+
+.ghost {
+  color: var(--ghost-strong);
+  border-bottom-color: var(--ghost) !important;
+  font-weight: 400;
+}
+
+.ghost:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent) !important;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: baseline;
+  margin-top: 28px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+}
+
+.mbti-clear.ghost {
+  font-family: var(--utility);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+}
+
+/* ============================================================
+   Contact list — hairline rows, no cards
+   ============================================================ */
+
+.contact-list {
+  display: block;
+  margin-top: 16px;
+}
+
+.empty-state {
+  padding: 32px 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  text-align: left;
+  color: var(--ghost-strong);
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.empty-state.small {
+  font-size: 16px;
+  padding: 20px 0;
+}
+
+.contact-card,
+.observation-card,
+.result-card,
+.aspiration-panel,
+.aggregate-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px 32px;
+  align-items: baseline;
+  padding: 28px 0;
+  border: 0 !important;
+  border-top: 1px solid var(--ghost) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none;
+}
+
+.contact-card:last-of-type,
+.observation-card:last-of-type,
+.result-card:last-of-type {
+  border-bottom: 1px solid var(--ghost) !important;
+}
+
+.observation-card,
+.result-card,
+.aspiration-panel,
+.aggregate-card {
+  grid-template-columns: 1fr;
+}
+
+.contact-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: baseline;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.mbti-tag {
+  display: inline-block;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--accent);
+  font-family: var(--utility);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--ink-2);
+  font-family: var(--utility);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  min-height: 0;
+}
+
+.chip::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--ghost);
+}
+
+.chip:first-child::before {
+  content: "";
+  margin: 0;
+}
+
+.trait-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: baseline;
+  margin-top: 8px;
+}
+
+.trait-chips button {
+  font-family: var(--utility);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  padding: 4px 0;
+}
+
+.result-title {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.result-card.is-error .result-title {
+  color: var(--accent);
+}
+
+.axis-evidence-list {
+  display: block;
+  margin-top: 4px;
+}
+
+.axis-evidence-list span {
+  display: block;
+  padding: 8px 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+  border-top: 1px solid var(--ghost) !important;
+}
+
+.axis-evidence-list span:first-child {
+  border-top: 0 !important;
+  padding-top: 0;
+}
+
+/* ============================================================
+   Floating assistant window (index.html) — circular disc
+   ============================================================ */
+
+.assistant-body {
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+  user-select: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.assistant-shell {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(241, 236, 222, 0.55);
+  overflow: hidden;
+  -webkit-app-region: drag;
+  cursor: move;
+}
+
+/* A very thin ring, defining the disc without a hard border */
+.assistant-shell::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--ghost);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.assistant-avatar-button {
+  -webkit-app-region: no-drag;
+  position: absolute;
+  top: 18%;
+  left: 10%;
+  right: 10%;
+  height: 42%;
+  width: auto;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: inherit;
+  z-index: 1;
+}
+
+.assistant-avatar-button:hover {
+  background: transparent;
+  transform: none;
+  border: 0 !important;
+  color: inherit;
+}
+
+.assistant-avatar-button .mbti-avatar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+.assistant-avatar-button .mbti-avatar .mbti-letter-tile {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.assistant-avatar-button .mbti-avatar .mbti-letter-tile strong {
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+.assistant-avatar-button .mbti-avatar .mbti-letter-tile small {
+  display: none;
+}
+
+/* Four letters distributed along the upper arc, relative to the button box */
+.assistant-avatar-button .mbti-avatar .mbti-letter-tile:nth-child(1) {
+  top: 72%;
+  left: 12%;
+}
+
+.assistant-avatar-button .mbti-avatar .mbti-letter-tile:nth-child(2) {
+  top: 26%;
+  left: 34%;
+}
+
+.assistant-avatar-button .mbti-avatar .mbti-letter-tile:nth-child(3) {
+  top: 26%;
+  left: 66%;
+}
+
+.assistant-avatar-button .mbti-avatar .mbti-letter-tile:nth-child(4) {
+  top: 72%;
+  left: 88%;
+}
+
+.assistant-avatar-button.has-task::after {
+  display: none;
+  content: none;
+}
+
+/* Today task panel — overlays the center when toggled */
+.assistant-task {
+  -webkit-app-region: no-drag;
+  position: absolute;
+  top: 54%;
+  left: 22%;
+  right: 22%;
+  transform: translateY(-50%);
+  padding: 10px 0;
+  border: 0 !important;
+  border-top: 1px solid var(--ghost) !important;
+  border-bottom: 1px solid var(--ghost) !important;
+  border-radius: 0;
+  background: rgba(241, 236, 222, 0.94) !important;
+  z-index: 3;
+  text-align: center;
+}
+
+.assistant-task strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.assistant-task span,
+.assistant-task small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+
+.assistant-task small {
+  color: var(--ghost-strong);
+  font-family: var(--utility);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Two navigation words placed at the bottom, horizontally split */
+.assistant-actions {
+  -webkit-app-region: no-drag;
+  position: absolute;
+  bottom: 26px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 24px;
+  padding: 0 24px;
+  z-index: 2;
+}
+
+.assistant-actions button {
+  position: static;
+  min-height: 0;
+  padding: 4px 0;
+  font-family: var(--utility);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink) !important;
+  background: none !important;
+  white-space: nowrap;
+  transform: none;
+}
+
+.assistant-actions button:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent) !important;
+}
+
+.assistant-hint {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--ghost);
+  font-family: var(--utility);
+  font-size: 8px;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  z-index: 3;
+  -webkit-app-region: drag;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Motion / accessibility
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================
+   Responsive — mobile falls back gracefully
+   ============================================================ */
+
+@media (max-width: 760px) {
+  .app-shell,
+  .compact-shell {
+    padding: 40px 22px 72px;
+  }
+
+  .form-grid,
+  .contact-form,
+  .contact-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .mbti-switch {
+    grid-template-columns: 1fr 80px 1fr;
+    gap: 12px;
+    padding: 18px 0;
+  }
+
+  .switch-label {
+    font-size: 26px;
+  }
+
+  .section-heading h1 {
+    font-size: 44px;
+  }
+
+  .contact-name {
+    font-size: 26px;
+  }
+
+  .actions {
+    gap: 24px;
+  }
+}
+
+/* ============================================================
+   Contacts Panel Customizations: Change gray fonts to black
+   ============================================================ */
+.contacts-panel .eyebrow {
+  color: var(--ink);
+}
+
+.contacts-panel .section-heading p {
+  color: var(--ink);
+}
+
+.contacts-panel .meta,
+.contacts-panel .note {
+  color: var(--ink);
+}
+
+.contacts-panel .ghost {
+  color: var(--ink);
+  border-bottom-color: var(--ink) !important;
+  font-weight: 600;
+}
+
+.contacts-panel .empty-state {
+  color: var(--ink);
+}
+
+.contacts-panel .chip {
+  color: var(--ink);
+}
+
+.contacts-panel .trait-chips button.ghost {
+  color: var(--ink);
+}
+

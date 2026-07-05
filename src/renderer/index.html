@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MBTI Assistant</title>
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body class="assistant-body">
+    <main class="assistant-shell" aria-label="MBTI Assistant">
+      <button class="assistant-avatar-button" type="button" id="assistantAvatar"></button>
+      <section class="assistant-task" id="taskPanel" aria-live="polite" hidden></section>
+      <nav class="assistant-actions" aria-label="快捷操作">
+        <button type="button" id="openSelf">self</button>
+        <button type="button" id="openContacts">trace</button>
+      </nav>
+      <div class="assistant-hint">drag rim</div>
+    </main>
+    <script src="./mbti-meta.js"></script>
+    <script src="./assistant.js"></script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的 MBTI</title>
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <main class="app-shell compact-shell">
+      <section class="panel self-panel" aria-labelledby="selfTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">chapter 01 · identity</p>
+            <h1 id="selfTitle">我的 MBTI</h1>
+            <p>四个字母是自我叙事，不是标签。选一次，改一次，都不必焦虑。</p>
+          </div>
+          <span class="status" id="saveStatus" role="status"></span>
+        </div>
+
+        <div class="profile-summary">
+          <div id="selfAvatar" class="summary-avatar"></div>
+          <div>
+            <strong id="selfTypeLabel">MBTI 未填写</strong>
+            <p>保存后，桌面上的字形会跟着改变。</p>
+          </div>
+        </div>
+
+        <form id="selfForm" class="form-grid">
+          <label>
+            昵称 · name
+            <input id="selfName" name="name" maxlength="24" autocomplete="off" />
+          </label>
+          <fieldset class="mbti-toggle wide">
+            <legend>四轴 · axes</legend>
+            <input type="hidden" id="selfMbti" name="mbti" />
+            <div id="selfMbtiSwitch" class="mbti-switch-grid" aria-label="选择 MBTI 四个字母"></div>
+          </fieldset>
+          <label class="wide">
+            备注 · note
+            <textarea id="selfNote" name="note" rows="5" maxlength="180"></textarea>
+          </label>
+        </form>
+
+        <section class="analysis-panel" aria-labelledby="assessmentTitle">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">chapter 02 · reflection</p>
+              <h2 id="assessmentTitle">自然语言测评</h2>
+              <p>写一段自己的样子，让 LLM 给出非诊断性的 MBTI 倾向。</p>
+            </div>
+          </div>
+          <label class="wide">
+            自我描述 · describe yourself
+            <textarea id="assessmentText" rows="6" maxlength="1600"></textarea>
+          </label>
+          <div class="actions">
+            <button type="button" id="assessSelf">分析 · analyze</button>
+          </div>
+          <div class="analysis-result" id="assessmentResult" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+    <script src="./mbti-meta.js"></script>
+    <script src="./mbti-switch.js"></script>
+    <script src="./self.js"></script>
+  </body>
+</html>

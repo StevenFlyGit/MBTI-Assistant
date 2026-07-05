@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>观察记录</title>
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel contacts-panel" aria-labelledby="contactsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">chapter 03 · others</p>
+            <h1 id="contactsTitle">观察记录</h1>
+            <p>每个人都是一组正在变化的字形。先登记，再慢慢看。</p>
+          </div>
+          <span class="status" id="saveStatus" role="status"></span>
+        </div>
+
+        <div class="section-heading subsection">
+          <div>
+            <p class="eyebrow act">act i · add</p>
+            <h2>登记一个人</h2>
+            <p>只需要一个名字，其他都可以之后补。</p>
+          </div>
+        </div>
+
+        <form id="contactForm" class="form-grid contact-form">
+          <input type="hidden" id="contactId" />
+          <label>
+            姓名 · name
+            <input id="contactName" maxlength="24" required autocomplete="off" />
+          </label>
+          <label>
+            关系 · relation
+            <input id="contactRelation" maxlength="24" placeholder="同事 / 客户 / 陌生人" autocomplete="off" />
+          </label>
+          <fieldset class="mbti-toggle wide">
+            <legend>四轴 · axes</legend>
+            <input type="hidden" id="contactMbti" name="mbti" />
+            <div id="contactMbtiSwitch" class="mbti-switch-grid" aria-label="选择联系人 MBTI 四个字母"></div>
+          </fieldset>
+          <label class="wide">
+            备注 · note
+            <textarea id="contactNote" rows="2" maxlength="180"></textarea>
+          </label>
+          <div class="actions wide">
+            <button type="submit" id="contactSubmit">添加 · add</button>
+            <button type="button" class="ghost" id="cancelEdit" hidden>取消 · cancel</button>
+          </div>
+        </form>
+
+        <div class="section-heading subsection">
+          <div>
+            <p class="eyebrow act">act ii · list · <span id="contactCount">0</span></p>
+            <h2>名录</h2>
+            <p>点某个人的 <em>观察</em> 进入下方记录。</p>
+          </div>
+        </div>
+
+        <div class="contact-list" id="contactList" aria-live="polite"></div>
+
+        <section class="analysis-panel" id="observationPanel" hidden aria-labelledby="observationTitle">
+          <div class="section-heading subsection accent">
+            <div>
+              <p class="eyebrow act">act iii · trace · <span id="activePersonName"></span></p>
+              <h2 id="observationTitle">行为观察</h2>
+              <p id="activePersonHint"></p>
+            </div>
+          </div>
+          <label class="wide">
+            片段 · fragment
+            <textarea id="observationText" rows="4" maxlength="1000" placeholder="看到的行为、语录、表情、习惯……"></textarea>
+          </label>
+          <label>
+            场景 · scene
+            <input id="observationContext" maxlength="80" placeholder="会议 / 饭局 / 超市 / 书店" />
+          </label>
+          <label>
+            类型 · kind
+            <select id="observationCategory">
+              <option value="行为">行为 · action</option>
+              <option value="语录">语录 · quote</option>
+              <option value="习惯">习惯 · habit</option>
+              <option value="协作">协作 · with</option>
+              <option value="情绪">情绪 · mood</option>
+            </select>
+          </label>
+          <div class="actions wide">
+            <button type="button" id="addObservation">记下 · record</button>
+            <button type="button" class="ghost" id="aggregatePerson">整体 · aggregate</button>
+          </div>
+          <div id="observationList" class="observation-list"></div>
+          <div id="aspirationPanel" class="aspiration-panel" hidden></div>
+        </section>
+      </section>
+    </main>
+    <script src="./mbti-meta.js"></script>
+    <script src="./mbti-switch.js"></script>
+    <script src="./contacts.js"></script>
+  </body>
+</html>

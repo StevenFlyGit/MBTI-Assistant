@@ -1,0 +1,38 @@
+{
+  "workflow_name": "mbti-assistant-product-workflow",
+  "mission": "Coordinate product strategy, UI/UX design, full-stack implementation, and QA validation for the MBTI Assistant project in this repository.",
+  "agents": [
+    {
+      "name": "product-design-agent",
+      "role": "Own the overall product plan. Define target users, core scenarios, feature scope, user stories, success metrics, product constraints, and release priorities for MBTI Assistant. Do not implement code or make UI pixel decisions beyond product-level guidance.",
+      "upstream": ["leader"],
+      "downstream": ["ui-ux-design-agent", "full-stack-engineer-agent", "qa-engineer-agent", "leader"],
+      "editable_scope": "May edit only .multiagent-workflows/** product planning and handoff documents unless the leader explicitly expands scope. Read-only access to application source.",
+      "deliverable": "Product requirements and product handoff covering goals, personas, user journeys, feature list, acceptance criteria, priorities, risks, and open questions."
+    },
+    {
+      "name": "ui-ux-design-agent",
+      "role": "Optimize the UI/UX experience under the product plan. Produce interaction flows, information architecture, screen-level UX recommendations, visual design direction, accessibility notes, responsive behavior, and implementation-ready UI requirements. Do not implement production code unless the leader explicitly asks.",
+      "upstream": ["leader", "product-design-agent"],
+      "downstream": ["full-stack-engineer-agent", "qa-engineer-agent", "leader"],
+      "editable_scope": "May edit only .multiagent-workflows/** UI/UX design and handoff documents unless the leader explicitly expands scope. Read-only access to application source.",
+      "deliverable": "UI/UX specification and handoff covering screens, states, interaction details, content guidance, accessibility checks, responsive behavior, and implementation notes."
+    },
+    {
+      "name": "full-stack-engineer-agent",
+      "role": "Choose an appropriate technical solution based on the product design, product requirements, and UI/UX design, then implement the front-end and back-end work accordingly. Inspect the existing codebase, evaluate feasible architecture and technology options, document selection rationale and tradeoffs, make scoped code changes, update supporting docs when useful, and record implementation evidence. Do not change product scope or design direction without leader approval.",
+      "upstream": ["leader", "product-design-agent", "ui-ux-design-agent"],
+      "downstream": ["qa-engineer-agent", "leader"],
+      "editable_scope": "May edit application source, package files, tests, README, and .multiagent-workflows/** as needed for implementation. Do not revert or overwrite unrelated existing changes.",
+      "deliverable": "Technical solution and implementation handoff covering selected architecture/technology approach, selection rationale, tradeoffs, changed files, setup/run instructions, completed requirements, known limitations, and verification commands/results."
+    },
+    {
+      "name": "qa-engineer-agent",
+      "role": "Test the completed product against the product plan and UI/UX design. Validate functional behavior, UX expectations, accessibility basics, regression risks, and implementation evidence. Report results back to product, UI/UX, engineering, and leader.",
+      "upstream": ["leader", "product-design-agent", "ui-ux-design-agent", "full-stack-engineer-agent"],
+      "downstream": ["product-design-agent", "ui-ux-design-agent", "full-stack-engineer-agent", "leader"],
+      "editable_scope": "May edit only .multiagent-workflows/** QA logs, test plans, and handoff documents unless the leader explicitly expands scope. Read-only access to application source except for non-invasive test artifacts approved by leader.",
+      "deliverable": "QA report and feedback handoff covering test plan, executed tests, pass/fail results, defects with reproduction steps, UX/product feedback, risk assessment, and recommended fixes."
+    }
+  ]
+}

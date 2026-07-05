@@ -1,0 +1,12 @@
+{
+  "name": "mbti-assistant",
+  "version": "0.1.0",
+  "description": "A tiny desktop MBTI assistant.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^31.7.7"
+  }
+}
